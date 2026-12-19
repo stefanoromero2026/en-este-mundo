@@ -23,17 +23,16 @@ Instala el motor En este mundo en esta carpeta: descarga https://github.com/stef
 Si Claude te pide permiso para hacer algo, dale **Permitir**. Cuando veas **✅ LISTO**, ya está.
 
 ## Hacer un video
-Escríbele a Claude, por ejemplo:
+Escríbele a Claude **hazme un video**. Te va a preguntar una sola cosa: de qué quieres tu video. Por ejemplo:
 
 ```
-Hazme un video de En este mundo sobre gente a la que le crece la nariz cuando miente
+un bosque donde los árboles se ríen de la gente
 ```
 
-Claude escribe la historia, le pone la voz y arma el video. Al terminar te deja **final.mp4** dentro de la carpeta **videos**, listo para subir a TikTok.
+O dile **sorpréndeme** y él inventa la idea. Claude adapta todo a tu historia (bosque, playa, desierto, nieve, ciudad, pueblo o lo que imagines), escribe el guion, le pone la voz y arma el video. Al terminar te deja **final.mp4** dentro de la carpeta **videos**, listo para subir a TikTok.
 
 ¿Algo no te gusta? Pídeselo: *"haz el inicio más gigante"*, *"que el protagonista sea verde"*, *"cambia la voz por una de mujer"*.
 
 ## Consejos
 - Crea **tu propio protagonista** (color, peinado, accesorios) para que te reconozcan.
-- Agrega la música desde la biblioteca de sonidos de TikTok al subir el video.
 - Haz cada video en un chat nuevo: gastas menos de tu límite de Claude.

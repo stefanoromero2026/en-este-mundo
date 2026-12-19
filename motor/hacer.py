@@ -9,12 +9,13 @@ F=json.load(open(P/'ficha.json')) if (P/'ficha.json').exists() else {}
 W=json.load(open(P/'palabras.json'));DUR=round(W[-1]['t1']+F.get('cola',.5),2);FPS=30
 def compila():
     e=(J/'e_motor.js').read_text()
-    js='\n'.join([(J/'a_core.js').read_text(),(J/'roblox.js').read_text(),(J/'f_assets.js').read_text(),e,(J/'extra.js').read_text(),(J/'calle.js').read_text(),(P/'tomas.js').read_text(),(J/'mundo.js').read_text()])
+    js='\n'.join([(J/'a_core.js').read_text(),(J/'roblox.js').read_text(),(J/'f_assets.js').read_text(),e,(J/'extra.js').read_text(),(J/'calle.js').read_text(),(J/'mundos.js').read_text(),(P/'tomas.js').read_text(),(J/'mundo.js').read_text()])
     if 'const uTm' not in js: js=js.replace("let seed = 11;","const uTm = { value: 0 }; let seed = 11;",1)
     (Q/'m.js').write_text(js)
     r=subprocess.run([str(RZ/'node_modules/.bin/esbuild'),str(Q/'m.js'),'--bundle','--format=iife','--minify',f'--outfile={Q}/m.b.js'],cwd=RZ,env={**os.environ,'NODE_PATH':str(RZ/'node_modules')},capture_output=True,text=True)
     if r.returncode: sys.exit(r.stderr[:2500])
-    E=dict(dur=DUR,subs=W,claves=F.get('claves',[]),elenco=F.get('elenco',{}),sinsub=modo=='mini')
+    import hashlib;MD=F.get('mundo') or int(hashlib.md5(P.name.encode()).hexdigest()[:6],16)%997+1
+    E=dict(mundo=MD,dur=DUR,subs=W,claves=F.get('claves',[]),elenco=F.get('elenco',{}),sinsub=modo=='mini')
     (Q/'i.html').write_text('<!doctype html><meta charset=utf8><body style="margin:0;background:#000"><canvas id=gl width=1080 height=1920 style="display:none"></canvas><canvas id=o width=1080 height=1920></canvas><script>window.EDIT='+json.dumps(E,ensure_ascii=False)+'</script><script src="m.b.js"></script><script>'+(M/'pagina.js').read_text()+'</script>')
 def nodo(*a):
     return subprocess.run(['node',str(M/'foto.cjs'),str(Q/'i.html'),*map(str,a)],capture_output=True,text=True)
