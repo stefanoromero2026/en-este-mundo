@@ -7,7 +7,7 @@ Saca voz.wav + palabras.json (el segundo exacto de cada palabra) desde guion.txt
 En guion.txt, {HUS} marca donde suena el HUS HUS HUS; [etiquetas] entre corchetes no se leen."""
 import sys,re,json,subprocess,unicodedata,difflib,pathlib,asyncio
 import numpy as np
-P=pathlib.Path(sys.argv[1]);SR=48000
+P=pathlib.Path(sys.argv[1]);SR=48000;VEL=1.124  # voz de ardilla: se acelera como cinta (sube ~2 semitonos), sin filtros que la rasquen
 G=(P/'guion.txt').read_text().strip()
 limpio=lambda s:re.sub(r'\s+',' ',re.sub(r'\[[^\]]*\]','',s)).strip()
 n=lambda s:unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode()
@@ -22,7 +22,7 @@ if '--gratis' in sys.argv:
     i=sys.argv.index('--gratis');voz=sys.argv[i+1] if len(sys.argv)>i+1 else 'es-MX-JorgeNeural'
     import edge_tts
     raw=P/'voz_raw.mp3'
-    asyncio.run(edge_tts.Communicate(limpio(G.replace('{HUS}',' ')),voz,rate='+8%').save(str(raw)))
+    asyncio.run(edge_tts.Communicate(limpio(G.replace('{HUS}',' ')),voz,rate='+0%').save(str(raw)))
 if not raw: sys.exit('Falta la voz: pon tu grabacion como voz_raw.mp3 (o .m4a/.wav) en '+str(P)+' o usa --gratis')
 x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',str(raw),'-ar','16000','-ac','1','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32)
 from faster_whisper import WhisperModel
@@ -47,9 +47,9 @@ for j in range(len(S)):  # las que no se oyeron se reparten entre sus vecinas
         t0=T[a][1] if a is not None else 0;t1=T[b][0] if b is not None else dur
         na=j-(a if a is not None else -1);nt=(b if b is not None else len(S))-(a if a is not None else -1)
         T[j]=[t0+(t1-t0)*(na-1)/nt,t0+(t1-t0)*na/nt]
-W=[dict(w=S[j],t0=round(T[j][0],3),t1=round(T[j][1],3)) for j in range(len(S))]
+W=[dict(w=S[j],t0=round(T[j][0]/VEL,3),t1=round(T[j][1]/VEL,3)) for j in range(len(S))]
 # voz limpia y pareja
-y=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',str(raw),'-af','highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=150:makeup=2,loudnorm=I=-16:TP=-1.5','-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
+y=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',str(raw),'-af',f'aresample={SR},asetrate={SR*VEL:.1f},aresample={SR},highpass=f=90,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=1.2:g=1.5,aexciter=level_in=1:level_out=1:amount=1.2:drive=4:blend=0:freq=6500:ceil=16000,treble=g=3:f=9000,deesser=i=.35,acompressor=threshold=-20dB:ratio=2:attack=12:release=160:makeup=2','-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
 # en cada {HUS} se abre un silencio de 0.8 s (ahi suena el HUS HUS HUS y salen los letreros)
 HD=.80
 for k in reversed(HUS):

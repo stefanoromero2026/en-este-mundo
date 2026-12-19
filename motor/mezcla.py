@@ -3,7 +3,7 @@
 import sys,json,subprocess,pathlib,os
 import numpy as np
 P=pathlib.Path(sys.argv[1]);D=float(sys.argv[2]);Q=P/'v';SR=48000;N=int(D*SR)+SR//10;F=json.load(open(P/'ficha.json'))
-MUS=os.path.expanduser(F.get('musica',''));VELM=F.get('musica_vel',1.0);DB=F.get('musica_db',-7.5) # musica opcional: ruta a una cancion libre de derechos
+MUS=os.path.expanduser(F.get('musica',str(pathlib.Path(__file__).with_name('musica')/'fondo-editada.mp3')));VELM=F.get('musica_vel',1.0);DB=F.get('musica_db',-7.5) # musica opcional: ruta a una cancion libre de derechos
 def lee(f,af='anull',o=[]): 
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error',*o,'-i',str(f),'-af',af,'-ar',str(SR),'-ac','2','-t',str(D+.1),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).astype(float);y=np.zeros((N,2));k=min(N,len(x));y[:k]=x[:k];return y
 voz=lee(P/'voz.wav','loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000')
