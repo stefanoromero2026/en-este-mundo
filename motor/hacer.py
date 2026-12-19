@@ -12,7 +12,7 @@ def compila():
     js='\n'.join([(J/'a_core.js').read_text(),(J/'roblox.js').read_text(),(J/'f_assets.js').read_text(),e,(J/'extra.js').read_text(),(J/'calle.js').read_text(),(J/'mundos.js').read_text(),(P/'tomas.js').read_text(),(J/'mundo.js').read_text()])
     if 'const uTm' not in js: js=js.replace("let seed = 11;","const uTm = { value: 0 }; let seed = 11;",1)
     (Q/'m.js').write_text(js)
-    r=subprocess.run([str(RZ/'node_modules/.bin/esbuild'),str(Q/'m.js'),'--bundle','--format=iife','--minify',f'--outfile={Q}/m.b.js'],cwd=RZ,env={**os.environ,'NODE_PATH':str(RZ/'node_modules')},capture_output=True,text=True)
+    r=subprocess.run(['node','-e',"require('esbuild').buildSync({entryPoints:[process.argv[1]],bundle:true,format:'iife',minify:true,outfile:process.argv[2],nodePaths:[process.argv[3]]})",str(Q/'m.js'),str(Q/'m.b.js'),str(RZ/'node_modules')],cwd=RZ,env={**os.environ,'NODE_PATH':str(RZ/'node_modules')},capture_output=True,text=True)
     if r.returncode: sys.exit(r.stderr[:2500])
     import hashlib;MD=F.get('mundo') or int(hashlib.md5(P.name.encode()).hexdigest()[:6],16)%997+1
     E=dict(mundo=MD,dur=DUR,subs=W,claves=F.get('claves',[]),elenco=F.get('elenco',{}),sinsub=modo=='mini')
@@ -34,6 +34,6 @@ if modo in('render','todo'):
     with cf.ThreadPoolExecutor(k) as x: R=list(x.map(lambda i:nodo('render',i*C,min(n,(i+1)*C),tr/f'{i}.mp4'),range(k)))
     for r in R:
         if r.returncode or r.stderr.strip(): print(r.stdout[-500:],r.stderr[-800:])
-    (tr/'l.txt').write_text(''.join(f"file '{tr}/{i}.mp4'\n" for i in range(k)))
+    (tr/'l.txt').write_text(''.join(f"file '{tr.as_posix()}/{i}.mp4'\n" for i in range(k)))
     subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(tr/'l.txt'),'-c','copy',str(Q/'video.mp4')],check=True);print('render',round(time.time()-t0),'s')
 if modo in('mezcla','render','todo'): subprocess.run([sys.executable,str(M/'mezcla.py'),str(P),str(DUR)],check=True)

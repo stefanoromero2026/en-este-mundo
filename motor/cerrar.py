@@ -16,7 +16,7 @@ im=Image.open(P/'mini_base.jpg').convert('RGB');d=ImageDraw.Draw(im);y=1330
 for t in sys.argv[3:]:
     s=190
     while True:
-        f=ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Black.ttf',s)
+        f=ImageFont.truetype(next(p for p in ['/System/Library/Fonts/Supplemental/Arial Black.ttf','C:/Windows/Fonts/ariblk.ttf','C:/Windows/Fonts/arialbd.ttf','/Library/Fonts/Arial Black.ttf'] if pathlib.Path(p).exists()),s)
         if d.textlength(t,font=f)<960:break
         s-=6
     d.text((540,y),t,font=f,fill='#ffe81f',stroke_width=16,stroke_fill='#000',anchor='ma');y+=int(s*1.15)

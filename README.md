@@ -3,13 +3,15 @@
 Haz videos virales de "En este mundo…" con muñecos 3D estilo bloques **solo contándole tu idea a Claude**. Te entrega el video terminado: historia, voz, cámaras, subtítulos, efectos de sonido y el HUS HUS HUS.
 
 ## Lo que necesitas
-- Una **Mac**
+- Una **Mac** o una **PC con Windows 10/11**
 - **Claude Pro** (o superior) y la app de Claude: [claude.ai/download](https://claude.ai/download)
+- **Solo en Windows:** Claude Code usa **Git**. Si la app te lo pide, instálalo desde [git-scm.com](https://git-scm.com/download/win) (dale *Next* a todo) y vuelve a abrir Claude.
 
 ## Instalación (una sola vez, unos 10 minutos)
 
 **1. Crea una carpeta vacía**
-Abre **Finder** → a la izquierda haz clic en **Documentos** → clic derecho en un espacio vacío → **Nueva carpeta** → ponle **Mis videos En este mundo**.
+- **Mac:** abre **Finder** → a la izquierda haz clic en **Documentos** → clic derecho en un espacio vacío → **Nueva carpeta** → ponle **Mis videos En este mundo**.
+- **Windows:** abre el **Explorador de archivos** (la carpeta amarilla de abajo) → a la izquierda haz clic en **Documentos** → clic derecho en un espacio vacío → **Nuevo** → **Carpeta** → ponle **Mis videos En este mundo**.
 
 **2. Ábrela en Claude**
 Abre la app de Claude → arriba, pestaña **Code** → elige la carpeta **Mis videos En este mundo**.
