@@ -1,0 +1,5 @@
+[excited] En este mundo, a todos les crece la nariz cuando mienten. ¡Menos a mí! {HUS}
+[deadpan] Porque yo nunca miento.
+[curious] El vecino dijo que no tenía hambre. Su nariz llegó hasta la panadería.
+[laughs] Y el cartero dijo que ya venía. Su nariz ya llegó, él todavía no.
+[serious] Pero hoy mi mamá me preguntó si lavé los platos. [nervous] Y dije que sí. {HUS}

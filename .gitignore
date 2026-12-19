@@ -1,0 +1,6 @@
+.herramientas/
+node_modules/
+videos/
+.DS_Store
+__pycache__/
+.env

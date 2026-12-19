@@ -1,0 +1,11 @@
+{
+  "name": "en-este-mundo",
+  "private": true,
+  "description": "Motor 3D de videos 'En este mundo' con muñecos estilo bloques",
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "ffmpeg-static": "5.2.0",
+    "puppeteer-core": "24.10.0",
+    "three": "0.169.0"
+  }
+}
