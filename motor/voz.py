@@ -7,7 +7,7 @@ Saca voz.wav + palabras.json (el segundo exacto de cada palabra) desde guion.txt
 En guion.txt, {HUS} marca donde suena el HUS HUS HUS; [etiquetas] entre corchetes no se leen."""
 import sys,re,json,subprocess,unicodedata,difflib,pathlib,asyncio
 import numpy as np
-P=pathlib.Path(sys.argv[1]);SR=48000;VEL=1.124  # voz de ardilla: se acelera como cinta (sube ~2 semitonos), sin filtros que la rasquen
+P=pathlib.Path(sys.argv[1]);SR=48000;VEL=1.16  # voz de ardilla: se acelera como cinta (sube ~2 semitonos), sin filtros que la rasquen
 G=(P/'guion.txt').read_text().strip()
 limpio=lambda s:re.sub(r'\s+',' ',re.sub(r'\[[^\]]*\]','',s)).strip()
 n=lambda s:unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode()
