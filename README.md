@@ -33,8 +33,8 @@ un bosque donde los árboles se ríen de la gente
 
 O dile **sorpréndeme** y él inventa la idea. Claude adapta todo a tu historia (bosque, playa, desierto, nieve, ciudad, pueblo o lo que imagines), escribe el guion, le pone la voz y arma el video. Al terminar te deja **final.mp4** dentro de la carpeta **videos**, listo para subir a TikTok.
 
-¿Algo no te gusta? Pídeselo: *"haz el inicio más gigante"*, *"que el protagonista sea verde"*, *"cambia la voz por una de mujer"*.
+¿Algo no te gusta? Pídeselo: *"haz el inicio más gigante"*, *"ponle gorra y lentes al protagonista"*, *"cambia la voz por una de mujer"*.
 
 ## Consejos
-- Crea **tu propio protagonista** (color, peinado, accesorios) para que te reconozcan.
+- Crea **tu propio protagonista** (ropa, peinado, accesorios) para que te reconozcan.
 - Haz cada video en un chat nuevo: gastas menos de tu límite de Claude.
