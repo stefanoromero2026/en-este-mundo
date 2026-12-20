@@ -1,5 +1,17 @@
 # 🌎 Motor "En este mundo" en 3D
 
+## 👇 COPIA ESTE TEXTO
+
+Pon el mouse encima del recuadro gris y haz clic en el botón **copiar** (los dos cuadraditos ⧉ que aparecen a la derecha):
+
+```
+Instala el motor En este mundo en esta carpeta: descarga https://github.com/stefanoromero2026/en-este-mundo/archive/refs/heads/main.zip, descomprímelo aquí mismo (los archivos tienen que quedar directamente en esta carpeta, no dentro de otra), corre ./instalar.sh y avísame cuando diga LISTO.
+```
+
+Luego pégalo en Claude Code (con **Cmd + V** en Mac o **Ctrl + V** en Windows) y presiona **Enter**. Abajo están todos los pasos explicados.
+
+---
+
 Haz videos virales de "En este mundo…" con muñecos 3D estilo bloques **solo contándole tu idea a Claude**. Te entrega el video terminado: historia, voz, cámaras, subtítulos, efectos de sonido y el HUS HUS HUS.
 
 ## Lo que necesitas
@@ -16,7 +28,7 @@ Haz videos virales de "En este mundo…" con muñecos 3D estilo bloques **solo c
 **2. Ábrela en Claude**
 Abre la app de Claude → arriba, pestaña **Code** → elige la carpeta **Mis videos En este mundo**.
 
-**3. Copia este texto, pégalo en Claude y presiona Enter:**
+**3. Copia el texto de arriba (botón ⧉ a la derecha del recuadro gris), pégalo en Claude y presiona Enter:**
 
 ```
 Instala el motor En este mundo en esta carpeta: descarga https://github.com/stefanoromero2026/en-este-mundo/archive/refs/heads/main.zip, descomprímelo aquí mismo (los archivos tienen que quedar directamente en esta carpeta, no dentro de otra), corre ./instalar.sh y avísame cuando diga LISTO.
